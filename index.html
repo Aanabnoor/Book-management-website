@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readora | Bookshop & Library Arrangement Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+        window.addEventListener("submit", function () {
+            sessionStorage.setItem("readoraScroll", window.scrollY);
+        });
+    </script>
+</head>
+<body>
+    <header class="banner">
+        <div class="banner-inner">
+            <div class="banner-content">
+                <span class="banner-subtitle">WELCOME TO READORA</span>
+                <h1 class="banner-title">“Smart Solutions for Bookshop &amp; Library Management”.</h1>
+                <div class="banner-actions">
+                    <a href="#catalog" class="banner-btn banner-btn-gold">Explore Books</a>
+                    <a href="#add-book" class="banner-btn banner-btn-outline">Get Started</a>
+                </div>
+                <p class="banner-tagline">Find, Read and Manage Books Easily</p>
+            </div>
+            <div class="banner-logo-box">
+                <img src="readora.png" alt="Readora Logo">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="add-book" class="card">
+            <h2>Add New Book to Catalog</h2>
+            <form action="/add" method="POST" class="book-form">
+                <div class="form-group">
+                    <label for="title">Book Title *</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. Clean Code" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input type="text" id="author" name="author" placeholder="e.g. Robert C. Martin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="Programming">Programming</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Literature">Literature</option>
+                        <option value="History">History</option>
+                        <option value="Science">Science</option>
+                        <option value="Islamic Studies">Islamic Studies</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="shelf">Shelf Code *</label>
+                    <input type="text" id="shelf" name="shelf" placeholder="e.g. CS-A1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price_qty">Price / Quantity *</label>
+                    <input type="text" id="price_qty" name="price_qty" placeholder="e.g. Rs. 1200 / 5 pcs" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Availability Status *</label>
+                    <select id="status" name="status" required>
+                        <option value="Available">Available</option>
+                        <option value="Reserved">Reserved</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">+ Add Book</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Search & Filter Arrangement</h2>
+            <form action="/search" method="GET" class="search-form">
+                <div class="form-group">
+                    <label for="query">Search by Title, Author, or Shelf Code</label>
+                    <input type="text" id="query" name="query" placeholder="Type title, author, or shelf (e.g. gatsby or CS-A1)...">
+                </div>
+
+                <div class="form-group">
+                    <label for="filter_status">Filter by Status</label>
+                    <select id="filter_status" name="filter_status">
+                        <option value="All">All Statuses</option>
+                        <option value="Available">Available</option>
+                        <option value="Reserved">Reserved</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                    </select>
+                </div>
+
+                <div class="search-buttons">
+                    <button type="submit" class="btn btn-secondary">Search</button>
+                    <a href="/" class="btn btn-reset">Reset</a>
+                </div>
+            </form>
+        </section>
+
+        <section id="catalog" class="card">
+            <h2>Bookshop & Library Inventory (A–Z)</h2>
+            <div class="table-wrapper">
+                <table class="book-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Shelf</th>
+                            <th>Price / Qty</th>
+                            <th>Status</th>
+                            <th>Update Arrangement</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- C++_BOOK_ROWS_HERE -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Readora: Bookshop & Library Arrangement Management System | Built by Aanab, Mishal, Alina</p>
+    </footer>
+
+    <!-- C++_SEARCH_MODAL_HERE -->
+
+       REPLACE_MODAL_HERE
+
+    <script>
+        var savedY = sessionStorage.getItem("readoraScroll");
+        if (savedY !== null) {
+            window.scrollTo({ top: parseInt(savedY, 10), left: 0, behavior: "instant" });
+            sessionStorage.removeItem("readoraScroll");
+        }
+        var modal = document.getElementById("searchModal");
+        if (modal) {
+            var closeX = document.getElementById("closeModalX");
+            var closeBtn = document.getElementById("closeModalBtn");
+            if (closeX) closeX.onclick = function () { modal.style.display = "none"; };
+            if (closeBtn) closeBtn.onclick = function () { modal.style.display = "none"; };
+            modal.onclick = function (e) { if (e.target === modal) modal.style.display = "none"; };
+        }
+    </script>
+
+
+</body>
+</html>
